@@ -1,0 +1,16 @@
+# Caddyfile: the only door to the outside.
+# With an https SITE_URL, Caddy gets and renews the certificate by itself.
+# It also replaces any X-Forwarded-For a visitor sends, which the API's rate limits depend on.
+{$SITE_URL} {
+	encode zstd gzip
+	request_body {
+		max_size 6MB
+	}
+	header -Server
+	handle /api/* {
+		reverse_proxy api:4000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

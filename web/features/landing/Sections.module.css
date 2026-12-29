@@ -1,0 +1,30 @@
+/* web/features/landing/Sections.module.css: the white pages, set like the proposal */
+.section { position: relative; background: #fff; padding: clamp(64px, 7.5vw, 116px) var(--gut); }
+.continued { padding-top: 0; }
+.tinted { background: var(--field); }
+.heading { padding-bottom: 14px; margin-bottom: clamp(26px, 3vw, 44px); border-bottom: 1.5px solid var(--gold); }
+.lead { font-size: clamp(18px, 1.45vw, 22px); }
+.lead p + p { margin-top: 16px; }
+
+.pair { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px clamp(32px, 6vw, 96px); align-items: stretch; }
+.call { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 3.4vw, 52px); background: var(--navy); color: var(--cream); font-size: clamp(17px, 1.4vw, 21px); }
+.call strong { color: var(--gold); font-size: clamp(23px, 2.1vw, 33px); line-height: 1.7; }
+
+.gains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: clamp(30px, 3.5vw, 52px); }
+.gains > div { padding: 26px clamp(20px, 2.2vw, 34px) 30px; background: var(--field); border-top: 3px solid var(--gold); }
+.gains p { margin-top: 6px; color: var(--soft); }
+
+.prizes { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: 10px; }
+.prizes li { padding: clamp(24px, 3vw, 46px) clamp(18px, 2.2vw, 36px); background: var(--gold); color: var(--night); font-size: 18px; font-weight: 600; }
+.prizes strong { display: block; font-size: clamp(28px, 3.6vw, 56px); font-weight: 900; line-height: 1.35; white-space: nowrap; }
+.prizes small { font-size: .48em; font-weight: 700; }
+.prizes li:last-child { background: var(--navy); color: var(--cream); }
+.prizes li:last-child strong { color: var(--gold); }
+.alternative { margin-top: 26px; max-width: 46em; }
+
+.reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(32px, 6vw, 96px); margin-bottom: 44px; }
+.reasons li { position: relative; padding-inline-start: 30px; }
+.reasons li::before { content: ""; position: absolute; inset-inline-start: 2px; top: 12px; width: 11px; height: 11px; rotate: 45deg; background: var(--gold); }
+.reasons p { color: var(--soft); }
+
+@media (max-width: 860px) { .pair, .gains, .prizes, .reasons { grid-template-columns: 1fr; } }

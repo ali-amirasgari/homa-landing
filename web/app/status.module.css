@@ -1,0 +1,4 @@
+/* web/app/status.module.css: the not-found and error pages */
+.page { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; background: var(--night); color: var(--cream); text-align: center; }
+.page h1 { margin: 0; font-size: clamp(26px, 4vw, 44px); font-weight: 900; }
+.page p { max-width: 34em; }

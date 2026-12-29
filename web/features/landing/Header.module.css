@@ -1,0 +1,7 @@
+/* web/features/landing/Header.module.css */
+.header { position: fixed; inset: 0 0 auto; z-index: 20; height: 80px; display: flex; align-items: center; gap: 32px; padding: 0 var(--gut); color: var(--cream); transition: background .3s, color .3s, box-shadow .3s; }
+.onPage { background: #fff; color: var(--navy); box-shadow: inset 0 -1.5px var(--gold); }
+.nav { display: flex; gap: 28px; }
+.nav a { display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; text-decoration: none; }
+.nav a:hover { text-decoration: underline 2px var(--gold); text-underline-offset: 9px; }
+@media (max-width: 860px) { .header { height: 68px; gap: 12px; } .nav { display: none; } }
