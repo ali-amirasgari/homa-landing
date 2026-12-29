@@ -10,27 +10,15 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
     networks: [private, public]
-    depends_on: { web: { condition: service_started }, api: { condition: service_healthy } }
+    depends_on: { app: { condition: service_healthy } }
 
-  web:
-    build: ./web
+  app:
+    build: .
     restart: unless-stopped
     environment:
-      API_URL: http://api:4000
       SITE_URL: ${SITE_URL:?set it in .env}
-    networks: [private]
-    depends_on: { api: { condition: service_healthy } }
-    security_opt: ["no-new-privileges:true"]
-    cap_drop: [ALL]
-
-  api:
-    build: ./api
-    restart: unless-stopped
-    environment:
       DATABASE_URL: postgres://homa:${POSTGRES_PASSWORD:?set it in .env}@db:5432/homa
       UPLOAD_DIR: /data/resumes
-      WEB_ORIGIN: ${SITE_URL:?set it in .env}
-      TRUST_PROXY_HOPS: 1 # Caddy
     volumes: [resumes:/data/resumes]
     networks: [private]
     depends_on: { db: { condition: service_healthy } }

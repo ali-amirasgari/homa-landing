@@ -1,0 +1,4 @@
+/* components/Brand.module.css */
+.brand { display: flex; align-items: center; gap: 12px; margin-inline-end: auto; text-decoration: none; font-weight: 800; font-size: 17px; line-height: 1.5; }
+.brand img { display: block; flex: none; border-radius: 50%; }
+@media (max-width: 860px) { .brand { font-size: 22px; } .tagline { display: none; } }
